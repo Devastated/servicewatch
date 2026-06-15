@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: servicewatch-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-servicewatch}
+      POSTGRES_USER: ${POSTGRES_USER:-servicewatch}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-servicewatch}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-servicewatch} -d ${POSTGRES_DB:-servicewatch}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    build: .
+    container_name: servicewatch-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-servicewatch}
+      DB_USER: ${POSTGRES_USER:-servicewatch}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-servicewatch}
+      JWT_SECRET: ${JWT_SECRET:-W7SUxV0bpuCGlXFVWI5dfogACJ3j5Fx5thHuy36kCueNvBTHtqqYgXzDFFsN/9rdGWjsKShip3zd5Nfxo6lMBA==}
+      MONITORING_CRON: "${MONITORING_CRON:-0 */1 * * * *}"
+      MONITORING_ENABLED: ${MONITORING_ENABLED:-true}
+      TZ: UTC
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
