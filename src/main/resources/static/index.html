@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceWatch — мониторинг доступности</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="login-view" class="login-shell">
+    <div class="login-card">
+        <div class="brand brand-large">
+            <div class="brand-mark">SW</div>
+            <div>
+                <h1>ServiceWatch</h1>
+                <p>Мониторинг доступности сервисов</p>
+            </div>
+        </div>
+        <form id="login-form" class="stack">
+            <label>
+                <span>Имя пользователя</span>
+                <input id="login-username" name="username" autocomplete="username" value="admin" required>
+            </label>
+            <label>
+                <span>Пароль</span>
+                <input id="login-password" name="password" type="password" autocomplete="current-password"
+                       value="admin123" required>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block" id="login-button">Войти</button>
+            <p id="login-error" class="form-error" hidden></p>
+        </form>
+        <div class="login-hint">
+            <strong>Демо-доступ:</strong> admin / admin123 (администратор), viewer / viewer123 (наблюдатель)
+        </div>
+    </div>
+</div>
+
+<div id="app-view" class="app-shell" hidden>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">SW</div>
+            <div>
+                <h1>ServiceWatch</h1>
+                <p>Мониторинг доступности сервисов</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span id="user-chip" class="user-chip"></span>
+            <button class="btn btn-ghost" id="refresh-button">Обновить</button>
+            <button class="btn btn-ghost" id="logout-button">Выйти</button>
+        </div>
+    </header>
+
+    <main class="content">
+        <section class="summary-grid" id="summary-cards"></section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Сервисы</h2>
+                    <p class="muted" id="period-caption">Период: последние 24 часа</p>
+                </div>
+                <div class="period-controls">
+                    <div class="segmented" id="period-buttons">
+                        <button data-hours="1">1 ч</button>
+                        <button data-hours="24" class="active">24 ч</button>
+                        <button data-hours="168">7 дн</button>
+                        <button data-hours="720">30 дн</button>
+                    </div>
+                    <button class="btn btn-primary" id="add-service-button" hidden>+ Добавить сервис</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Сервис</th>
+                        <th>Состояние</th>
+                        <th>Доступность</th>
+                        <th>Простой</th>
+                        <th>Последняя проверка</th>
+                        <th class="actions-column">Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody id="services-body"></tbody>
+                </table>
+                <div id="services-empty" class="empty-state" hidden>
+                    Сервисы ещё не добавлены. Администратор может добавить первый сервис.
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Детализация</h2>
+                    <p class="muted">Периоды недоступности и журнал проверок выбранного сервиса</p>
+                </div>
+                <select id="detail-service" class="select"></select>
+            </div>
+            <div id="detail-content" class="detail-grid">
+                <div class="empty-state">Выберите сервис, чтобы увидеть периоды недоступности и историю проверок.</div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-header">
+            <h2 id="modal-title">Сервис</h2>
+            <button class="icon-button" id="modal-close" aria-label="Закрыть">×</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+    </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
