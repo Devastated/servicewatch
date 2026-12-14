@@ -2,7 +2,7 @@
 
 **ServiceWatch** — приложение на Java/Spring Boot для периодического мониторинга доступности сервисов, совместимого с форматом Spring Boot Actuator Health (`{"status":"UP"}` / `{"status":"DOWN"}`). Система хранит историю проверок, автоматически формирует периоды недоступности и рассчитывает процент доступности за произвольный интервал.
 
-Проект выполнен в рамках учебной практики по профессиональному модулю **ПМ.04 «Сопровождение и обслуживание программного обеспечения компьютерных систем»**.
+Проект выполнен в рамках учебной практики по профессиональному модулю **ПМ.11 «Разработка, администрирование и защита баз данных»** (08.12.2026 – 14.12.2026).
 
 ## Возможности
 
@@ -207,12 +207,12 @@ Content-Type: application/json
 | `GET` | `/api/v1/services/{id}/checks?from=...&to=...&limit=100` | История проверок |
 | `GET` | `/api/v1/availability?from=...&to=...` | Сводка по всем сервисам |
 
-Параметры `from` и `to` — ISO-8601 Instant, например `2026-06-15T00:00:00Z`. Если параметры не переданы, используется последние 24 часа. Максимальный период — 366 дней.
+Параметры `from` и `to` — ISO-8601 Instant, например `2026-12-08T00:00:00Z`. Если параметры не переданы, используется последние 24 часа. Максимальный период — 366 дней.
 
 Пример расчёта доступности:
 
 ```http
-GET /api/v1/services/1/availability?from=2026-06-15T00:00:00Z&to=2026-06-20T00:00:00Z
+GET /api/v1/services/1/availability?from=2026-12-08T00:00:00Z&to=2026-12-14T00:00:00Z
 Authorization: Bearer <token>
 ```
 
@@ -220,16 +220,16 @@ Authorization: Bearer <token>
 {
   "serviceId": 1,
   "serviceName": "Payment API",
-  "from": "2026-06-15T00:00:00Z",
-  "to": "2026-06-20T00:00:00Z",
-  "monitoredFrom": "2026-06-15T00:00:00Z",
-  "monitoredTo": "2026-06-20T00:00:00Z",
-  "totalSeconds": 432000,
+  "from": "2026-12-08T00:00:00Z",
+  "to": "2026-12-14T00:00:00Z",
+  "monitoredFrom": "2026-12-08T00:00:00Z",
+  "monitoredTo": "2026-12-14T00:00:00Z",
+  "totalSeconds": 518400,
   "downtimeSeconds": 120,
-  "availabilityPercent": 99.97,
+  "availabilityPercent": 99.98,
   "downtimePeriodsCount": 1,
   "currentStatus": "UP",
-  "lastCheckedAt": "2026-06-20T11:59:00Z"
+  "lastCheckedAt": "2026-12-14T11:59:00Z"
 }
 ```
 
@@ -239,8 +239,8 @@ Authorization: Bearer <token>
 [
   {
     "serviceId": 1,
-    "startedAt": "2026-06-18T10:15:00Z",
-    "endedAt": "2026-06-18T10:17:00Z",
+    "startedAt": "2026-12-11T10:15:00Z",
+    "endedAt": "2026-12-11T10:17:00Z",
     "durationSeconds": 120,
     "ongoing": false,
     "failureType": "TIMEOUT",
